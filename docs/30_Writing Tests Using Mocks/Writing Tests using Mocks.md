@@ -240,8 +240,15 @@ LMock offers a feature for updating existing Mocks by right-clicking a mock in t
 
 ![Update Mock](img/Update%20Mock.png)
 
-This will replace the existing mock with a new mock re-generated from the mocked interface.
-All existing code is relinked to this updated mock class.
+This brings the mock up to date with the interfaces it implements:
+
+- Methods that are missing in the mock are added, together with their ``When`` VIs.
+- Methods that are no longer in any of the interfaces are deleted, together with their ``When`` VIs.
+- Methods with a changed connector pane are generated again, together with their ``When`` VIs.
+
+All other VIs in the mock class are left untouched, including static VIs that you have added yourself.
+Note that a dynamic dispatch VI that does not override a method of an interface or a parent class is considered to be no longer in use, and is deleted.
+If an interface, or one of its VIs, cannot be found on disk, the update stops with an error and the mock is not changed.
 We can now continue writing tests using the new API VIs to verify that ``Close.vi`` is called appropriately..
 
 ## Putting it All Together
