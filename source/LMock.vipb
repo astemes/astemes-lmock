@@ -44,6 +44,7 @@ For full documentation, please see https://lmock.astemes.com/</Description>
       <URL>https://lmock.astemes.com/</URL>
       <Release_Notes>- Tooling for agents and LUnit MCP
 - Fix: Support for install outside of vi.lib required for lvpm
+- Updating a mock only adds missing methods and deletes methods no longer in the interface
 - Fix: Updating a mock keeps it in its project folder</Release_Notes>
     </Description>
     <Destinations>
